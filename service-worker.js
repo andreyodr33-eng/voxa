@@ -1,64 +1,109 @@
-const CACHE_NAME = 'voxa-v2';
+const CACHE_NAME = 'voxa-v3';
 
 const FILES_TO_CACHE = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-32.png',
-  './icon-180.png',
-  './icon-192.png',
-  './icon-512.png',
-  './call.wav',
-  './hotel.json
+'./',
+'./index.html',
+'./manifest.json',
+'./icon-32.png',
+'./icon-180.png',
+'./icon-192.png',
+'./icon-512.png',
+'./call.wav',
+'./hotel.json
 ];
 
-self.addEventListener('install', (event) => {
-  self.skipWaiting();
+// Установка
+self.addEventListener('install', event => {
 
-  event.waitUntil(
+event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES_TO_CACHE))
-  );
+        .then(cache => cache.addAll(FILES_TO_CACHE))
+        .then(() => self.skipWaiting())
+);
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    Promise.all([
-      caches.keys().then(keys =>
+// Активация
+self.addEventListener('activate', event => {
+
+event.waitUntil(
+    caches.keys().then(keys =>
         Promise.all(
-          keys
-            .filter(key => key !== CACHE_NAME)
-            .map(key => caches.delete(key))
+            keys
+                .filter(key => key !== CACHE_NAME)
+                .map(key => caches.delete(key))
         )
-      ),
-      clients.claim()
-    ])
-  );
+    ).then(() => self.clients.claim())
+);
 });
 
-self.addEventListener('fetch', (event) => {
+// Загрузка ресурсов
+self.addEventListener('fetch', event => {
 
-  // Для HTML всегда берем свежую версию
-  if (event.request.mode === 'navigate') {
+const request = event.request;
+
+if (request.method !== 'GET') return;
+
+const url = new URL(request.url);
+
+// Не перехватываем внешние сайты
+if (url.origin !== self.location.origin) return;
+
+// HTML: сначала интернет, затем кэш
+if (request.mode === 'navigate') {
+
     event.respondWith(
-      fetch(event.request)
-        .catch(() => caches.match('./index.html'))
+        fetch(request)
+            .then(response => {
+
+                if (response.ok) {
+                    const copy = response.clone();
+
+                    caches.open(CACHE_NAME)
+                        .then(cache =>
+                            cache.put('./index.html', copy)
+                        );
+                }
+
+                return response;
+            })
+            .catch(async () => {
+
+                const cache = await caches.open(CACHE_NAME);
+
+                return await cache.match('./index.html')
+                    || Response.error();
+
+            })
     );
+
     return;
-  }
+}
 
-  // Для JS/CSS обновляем кэш в фоне
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        const clone = response.clone();
+// Остальные ресурсы: сначала кэш
+event.respondWith(
 
-        caches.open(CACHE_NAME).then(cache => {
-          cache.put(event.request, clone);
+    caches.match(request).then(cached => {
+
+        if (cached) return cached;
+
+        return fetch(request).then(response => {
+
+            if (response.ok) {
+
+                const copy = response.clone();
+
+                caches.open(CACHE_NAME)
+                    .then(cache =>
+                        cache.put(request, copy)
+                    );
+
+            }
+
+            return response;
+
         });
 
-        return response;
-      })
-      .catch(() => caches.match(event.request))
-  );
+    })
+
+);
 });
