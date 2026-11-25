@@ -7,7 +7,9 @@ const FILES_TO_CACHE = [
   './icon-32.png',
   './icon-180.png',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './call.wav',
+  './hotel.json
 ];
 
 self.addEventListener('install', (event) => {
