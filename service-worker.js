@@ -1,15 +1,15 @@
-const CACHE_NAME = 'voxa-v4';
+const CACHE_NAME = 'voxa-v5';
 
 const FILES_TO_CACHE = [
 './',
 './index.html',
 './manifest.json',
+'./call.wav', 
+'./hotel.json',    
 './icon-32.png',
 './icon-180.png',
 './icon-192.png',
-'./icon-512.png',
-'./call.wav',
-'./hotel.json    
+'./icon-512.png'
 ];
 
 self.addEventListener('install', event => {
