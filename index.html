@@ -1068,54 +1068,23 @@ function getNode(id) {
    START CALL
    ========================================================= */
 function startCall() {
+
 if (!App.scenario) {
-
-    alert(
-        "Select or import a scenario first."
-    );
-
-    return;
-
-}
-
-// Если вызов уже идёт — завершаем его
-if (callActive) {
-
+    alert("Select or import a scenario first.");
     callActive = false;
 
-    // Остановить микрофон
-    if (recognition) {
-        recognition.stop();
-        recognition = null;
-    }
-
-    // Остановить голос учителя
-    speechSynthesis.cancel();
-
-    // Закрыть рот
-    animateMouth(false);
-
-    console.log("Call ended.");
+    document.getElementById("callBtn")
+        .classList.remove("end-call");
 
     return;
 }
 
-// Если вызова нет — начинаем
-
-
-document
-    .getElementById("callBtn")
-    .classList.add("end-call");
-
+// Начинаем разговор
 App.session = [];
-
-App.currentNode =
-    App.scenario.startNode;
+App.currentNode = App.scenario.startNode;
 
 showCurrentNode();
-}
-
-
+}    
 
 /* =========================================================
    SHOW CURRENT QUESTION
