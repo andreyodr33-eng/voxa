@@ -1774,67 +1774,69 @@ document
 
          }
     );
-document .getElementById("callBtn") 
-         .addEventListener( 
-             "click", 
-             async function() {
-        if (callActive) {
+document.getElementById("callBtn")
+.addEventListener("click", async function() {
 
-            // Завершаем разговор
-            callActive = false;
+    if (callActive) {
 
-            // Останавливаем микрофон
-            if (recognition) {
-                recognition.abort();
-                recognition = null;
-            }
+        // Завершаем разговор
+        callActive = false;
 
-            // Останавливаем речь учителя
-            speechSynthesis.cancel();
+        // Отменяем отложенный запуск
+        clearTimeout(callStartTimer1);
+        clearTimeout(callStartTimer2);
 
-            // Закрываем рот
-            animateMouth(false);
+        callStartTimer1 = null;
+        callStartTimer2 = null;
 
-            // Возвращаем кнопку в зелёное состояние
-            document
-                .getElementById("callBtn")
-                .classList.remove(
-                    "end-call"
-                );
-
-            console.log(
-                "Call ended."
-            );
-
-            return;
+        if (recognition) {
+            recognition.abort();
+            recognition = null;
         }
-        startMicrophone();
-        const audio =
-            new Audio("call.wav");
 
+        speechSynthesis.cancel();
+        animateMouth(false);
+
+        document.getElementById("callBtn")
+            .classList.remove("end-call");
+
+        console.log("Call ended.");
+        return;
+    }
+
+    // Сразу блокируем повторный запуск
+    callActive = true;
+
+    document.getElementById("callBtn")
+        .classList.add("end-call");
+
+    startMicrophone();
+
+    const audio = new Audio("call.wav");
+
+    audio.play();
+
+    callStartTimer1 = setTimeout(function() {
+
+        if (!callActive) return;
+
+        audio.currentTime = 0;
         audio.play();
 
-        setTimeout(
-            function() {
+        callStartTimer2 = setTimeout(function() {
 
-                audio.currentTime = 0;
-                audio.play();
+            if (!callActive) return;
 
-                setTimeout(
-                    function() {
+            startCall();
 
-                        startCall();
+            callStartTimer1 = null;
+            callStartTimer2 = null;
 
-                    },
-                    2000
-                );
+        }, 2000);
 
-            },
-            1000
-        );
+    }, 1000);
 
-    }
-);
+});
 
         
 
