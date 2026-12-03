@@ -1457,7 +1457,21 @@ if (selectedText) {
     );
 }
 };
+recognition.onerror = function(event) {
+    console.log(
+        "Speech recognition error:",
+        event.error
+    );
+};
 
+recognition.onend = function() {
+    console.log(
+        "Microphone: stopped."
+    );
+};
+
+recognition.start();
+}
 
 function showIncomingScreen() {
 document
