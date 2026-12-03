@@ -1546,11 +1546,13 @@ for (const transition of node.transitions) {
             normalize(phrase);
 
         if (
-            normalizedText.includes(normalizedPhrase) ||
-            normalizedPhrase.includes(normalizedText)
-        ) {
-            return true;
-        }
+    normalizedText === normalizedPhrase ||
+    normalizedText.includes(" " + normalizedPhrase + " ") ||
+    normalizedText.startsWith(normalizedPhrase + " ") ||
+    normalizedText.endsWith(" " + normalizedPhrase)
+) {
+    return true;
+}
     }
 }
 
