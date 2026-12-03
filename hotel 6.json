@@ -1,0 +1,101 @@
+{
+  "title": "Hotel",
+  "startNode": "1",
+  "nodes": [
+    {
+      "id": "1",
+      "question": "Good afternoon. How can I help you?",
+      "transitions": [
+        {
+          "accepted": [
+            "Can I book a room?",
+            "I need a room",
+            "I'd like to get a room",
+            "I'd like to book a room"
+          ],
+          "next": "2"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "question": "Sure. How many nights?",
+      "transitions": [
+        {
+          "accepted": [
+            "Just one night",
+            "Just one",
+            "I'll stay for one night",
+            "One night, please"
+           
+          ],
+          "next": "3"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "question": "What date are you looking to stay?",
+      "transitions": [
+        {
+          "accepted": [
+            "Tonight, please",
+            "For tonight",
+            "I'd like to stay tonight",
+            "Tonight, if that's possible"
+          ],
+          "next": "4"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "question": "What kind of room are you looking for?",
+      "transitions": [
+        {
+          "accepted": [
+            "A room for one",
+            "A single room, please",
+            "Just a single room",
+            "A single, please"
+          ],
+          "next": "5"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "question": "Sure. Can I get your name?",
+      "transitions": [
+        {
+          "accepted": [
+            "My name is ",
+            "Sure, it's",
+            "It's",
+             "I'm "
+          ],
+          "next": "6"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "question": "Thanks. You're all booked for one night.",
+      "transitions": [
+        {
+          "accepted": [
+            "Thank you",
+            "Thanks a lot",
+            "Thanks",
+            "Great, thanks"
+          ],
+          "next": "7"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "question": "You're welcome. Have a good one."
+    }
+  ]
+}
