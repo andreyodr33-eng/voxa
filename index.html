@@ -1071,50 +1071,17 @@ function getNode(id) {
 
 if (!App.scenario) {
     alert("Select or import a scenario first.");
-    return;
-}
-
-// Если разговор уже идёт — завершаем
-if (callActive) {
-
     callActive = false;
 
-    if (recognition) {
-        recognition.stop();
-    }
-
-    speechSynthesis.cancel();
-
-    animateMouth(false);
-
-    document
-        .getElementById("callBtn")
+    document.getElementById("callBtn")
         .classList.remove("end-call");
-
-    console.log("Call ended.");
 
     return;
 }
 
-// Начинаем новый разговор
-callActive = true;
-
-document
-    .getElementById("callBtn")
-    .classList.add("end-call");
-
+// Начинаем разговор
 App.session = [];
-
-App.currentNode =
-    App.scenario.startNode;
-
-// Разблокировка синтеза речи
-speechSynthesis.cancel();
-
-const u =
-    new SpeechSynthesisUtterance(" ");
-
-speechSynthesis.speak(u);
+App.currentNode = App.scenario.startNode;
 
 showCurrentNode();
 }
