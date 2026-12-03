@@ -1403,7 +1403,7 @@ recognition.lang =
     App.scenario.language || "en-US";
 
 recognition.interimResults = false;
-
+recognition.maxAlternatives = 3;
 recognition.continuous = false;
 
 recognition.onstart = function() {
@@ -1415,36 +1415,48 @@ recognition.onstart = function() {
 };
 
 recognition.onresult = function(event) {
-const text =
-    event.results[0][0].transcript;
 
-console.log(
-    "Recognized:",
-    text
-);
+const alternatives =
+    event.results[0];
 
-processAnswer(text);
-};
+let selectedText = null;
 
-recognition.onerror = function(event) {
+for (
+    let i = 0;
+    i < alternatives.length;
+    i++
+) {
 
-    console.log(
-        "Speech recognition error:",
-        event.error
-    );
-
-};
-
-recognition.onend = function() {
+    const text =
+        alternatives[i].transcript;
 
     console.log(
-        "Microphone: stopped."
+        "Alternative " + (i + 1) + ":",
+        text
     );
 
-};
-
-recognition.start();
+    if (isAnswerAccepted(text)) {
+        selectedText = text;
+        break;
+    }
 }
+
+if (selectedText) {
+
+    console.log(
+        "Selected:",
+        selectedText
+    );
+
+    processAnswer(selectedText);
+
+} else {
+
+    processAnswer(
+        alternatives[0].transcript
+    );
+}
+};
 
 
 function showIncomingScreen() {
