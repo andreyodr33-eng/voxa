@@ -1067,24 +1067,57 @@ function getNode(id) {
 /* =========================================================
    START CALL
    ========================================================= */
-function startCall() {
+ function startCall() {
 
 if (!App.scenario) {
     alert("Select or import a scenario first.");
+    return;
+}
+
+// Если разговор уже идёт — завершаем
+if (callActive) {
+
     callActive = false;
 
-    document.getElementById("callBtn")
+    if (recognition) {
+        recognition.stop();
+    }
+
+    speechSynthesis.cancel();
+
+    animateMouth(false);
+
+    document
+        .getElementById("callBtn")
         .classList.remove("end-call");
+
+    console.log("Call ended.");
 
     return;
 }
 
-// Начинаем разговор
+// Начинаем новый разговор
+callActive = true;
+
+document
+    .getElementById("callBtn")
+    .classList.add("end-call");
+
 App.session = [];
-App.currentNode = App.scenario.startNode;
+
+App.currentNode =
+    App.scenario.startNode;
+
+// Разблокировка синтеза речи
+speechSynthesis.cancel();
+
+const u =
+    new SpeechSynthesisUtterance(" ");
+
+speechSynthesis.speak(u);
 
 showCurrentNode();
-}    
+}
 
 /* =========================================================
    SHOW CURRENT QUESTION
@@ -1092,36 +1125,28 @@ showCurrentNode();
 
 function showCurrentNode() {
 
-    const node =
-        getNode(
-            App.currentNode
-        );
+if (!callActive) return;
 
+const node =
+    getNode(App.currentNode);
 
-    if (!node) {
+if (!node) {
 
-        alert(
-            "Node not found: " +
-            App.currentNode
-        );
-
-        return;
-
-    }
-
-
-    document.getElementById(
-        "question"
-    ).textContent =
-        node.question;
-
-
-    speak(
-        node.question
+    alert(
+        "Node not found: " +
+        App.currentNode
     );
 
+    return;
 }
-    
+
+document.getElementById(
+    "question"
+).textContent = node.question;
+
+speak(node.question);
+} 
+
 // Разблокировка речи в Safari на iPhone    
 document.addEventListener(
     "pointerup",
