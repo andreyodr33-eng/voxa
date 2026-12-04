@@ -1226,8 +1226,11 @@ if (!callActive) {
     return;
 }
 // включение микрофона
-
+startMicrophone().then(function() {
+ if (callActive) {   
  startListening();
+    }
+});   
 };
     
 speechSynthesis.speak(utter);
