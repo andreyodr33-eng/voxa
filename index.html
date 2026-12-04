@@ -1831,7 +1831,20 @@ document.getElementById("callBtn")
 
     // Сразу блокируем повторный запуск
     callActive = true;
+    
+    
+// Разблокировка SpeechSynthesis для iOS
+if (window.speechSynthesis) {
 
+const unlock =
+    new SpeechSynthesisUtterance(".");
+
+unlock.volume = 0;
+
+speechSynthesis.speak(unlock);
+}
+
+    
     document.getElementById("callBtn")
         .classList.add("end-call");
 
