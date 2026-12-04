@@ -1838,16 +1838,16 @@ document.getElementById("callBtn")
 
     startMicrophone();
 
-    const audio = new Audio("call.wav");
+    // const audio = new Audio("call.wav");
 
-    audio.play();
+    // audio.play();
 
     callStartTimer1 = setTimeout(function() {
 
         if (!callActive) return;
 
-        audio.currentTime = 0;
-        audio.play();
+       // audio.currentTime = 0;
+        // audio.play();
 
         callStartTimer2 = setTimeout(function() {
 
