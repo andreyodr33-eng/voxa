@@ -1743,15 +1743,15 @@ try {
             audio: true
         });
 
-    stream.getTracks().forEach(
-        track => track.stop()
-    );
+  //  stream.getTracks().forEach(
+   //     track => track.stop()
+   // );
 
     console.log(
         "Microphone permission granted."
     );
 
-    return true;
+    return false;
 
 } catch (error) {
 
