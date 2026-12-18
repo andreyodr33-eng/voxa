@@ -114,7 +114,7 @@
               box-sizing: border-box;
               overflow: hidden;
            }
-     /* Нижняя панель Backup & Restore */
+     /  t* Нижняя панель Backup & Restore */
         #bottomPanel { 
              position: fixed; 
              left: 0; 
@@ -124,7 +124,7 @@
              box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
              z-index: 1000;
              transform: translateY(calc(100% - 45px));
-             transition: transform 0.3s ease;
+           ransition: transform 0.3s ease;
        }
         /* Ручка панели */
         #bottomHandle { 
@@ -205,16 +205,21 @@
 #finishButton {
     display: none;
 }
-#fileInput { display: none; }
-.fileButton { width: 220px; height: 44px; border: none; border-radius: 12px; font-size: 16px; cursor: pointer;
-display: flex;
-align-items: center;
-justify-content: center;
-
-margin: 10px auto;
-
-background: #6c757d;
-color: white;
+#fileInput { 
+    display: none;
+}
+.fileButton {
+    width: 220px;
+    height: 44px;
+    border: none;
+    border-radius: 12px; 
+    font-size: 16px; cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+    background: #6c757d;
+    color: white;
 }
 .fileButton:hover { transform: scale(1.03); }
 
