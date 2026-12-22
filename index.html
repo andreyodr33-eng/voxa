@@ -1514,14 +1514,7 @@ function submitAnswer() {
 
 }
 
- function normalize(text) {
-    return text
-        .toLowerCase()
-        .replace(/[’']/g, "")
-        .replace(/[.,!?]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-}
+
     
 function isAnswerAccepted(text) {
 
@@ -1531,7 +1524,14 @@ const node =
 if (!node || !node.transitions) {
     return false;
 }
-//function normalize(text) {
+ function normalize(text) {
+    return text
+        .toLowerCase()
+        .replace(/[’']/g, "")
+        .replace(/[.,!?]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
     
 
 const normalizedText =
@@ -1566,7 +1566,14 @@ const node =
     getNode(
         App.currentNode
     );
-//function normalize(text) {
+ function normalize(text) {
+    return text
+        .toLowerCase()
+        .replace(/[’']/g, "")
+        .replace(/[.,!?]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
     
 
 const normalizedText =
