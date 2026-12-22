@@ -1123,20 +1123,6 @@ document.addEventListener(
     },
     { once:true }
 );
-
-// Разблокировка речи в Safari на iPhone    
-document.addEventListener(
-    "pointerup",
-    ()=>{
-
-        const u =
-            new SpeechSynthesisUtterance(" ");
-
-        speechSynthesis.speak(u);
-
-    },
-    { once:true }
-);
 /* =========================================================
    TEXT TO SPEECH
    ========================================================= */
