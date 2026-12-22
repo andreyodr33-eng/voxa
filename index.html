@@ -1221,8 +1221,7 @@ if (!callActive) {
 }
 // включение микрофона
 
-    
- startListening();
+startListening();
     
 };
     
@@ -1373,7 +1372,8 @@ const pause =
 
 setTimeout(moveEyes, pause);
 }
-moveEyes();        
+moveEyes(); 
+    
 function startListening() {
 const SpeechRecognition =
     window.SpeechRecognition ||
@@ -1393,7 +1393,7 @@ recognition =
     new SpeechRecognition();
 
 recognition.lang =
-    App.scenario.language || "en-GB";
+    App.scenario.language || "en-US";
 
 recognition.interimResults = false;
 recognition.maxAlternatives = 3;
@@ -1752,10 +1752,6 @@ try {
     return true;
 }
 }
-
-    
-
-       
 /* =========================================================
    BUTTONS
    ========================================================= */
