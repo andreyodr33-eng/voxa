@@ -6,47 +6,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"> 
 <title>voxa</title>
 <link rel="manifest" href="manifest.json" /> 
-    <style>
-       html, body{
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-         }
-     body {
+ <style>
+   html, body{
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+    }
+   body {
          font-family: Arial, sans-serif;
          background: #f2f2f2;
         }
-       .app {
-            max-width: 600px;
-            margin: auto;
-            background: #f2f2f2;
-            padding: 20px;
-            border-radius: 12px;
+    .app {
+         max-width: 600px;
+         margin: auto;
+         background: #f2f2f2;
+         padding: 20px;
+         border-radius: 12px;
         }
 
-        h1 {
-            margin-top: 0;
+     h1 {
+       margin-top: 0;
         }
-        h2 {
-            color: white;
+     h2 {
+         color: white;
         }
-        button {
+     button {
             padding: 10px 15px;
             margin: 15px 0;
             cursor: pointer;
         }
 
-        input[type="file"] {
+     input[type="file"] {
             margin: 10px 0;
         }
 
-        #question {
-            margin-top: 20px;
-            padding: 15px;
-            background: #eeeeee;
-            border-radius: 8px;
-            min-height: 30px;
+     #question {
+         margin-top: 20px;
+         padding: 15px;
+         background: #eeeeee;
+         border-radius: 8px;
+         min-height: 30px;
         }
 
         #answerInput {
@@ -64,12 +64,12 @@
             border-radius: 8px;
         }
 
- .good {
-     color: green;
+     .good {
+         color: green;
         }
 
-  .bad {
-      color: red;
+     .bad {
+         color: red;
         }
 
      #scenarioList {
@@ -85,37 +85,36 @@
             cursor: pointer;
         }
 
-.scenario:hover {
+     .scenario:hover {
             background: #dddddd;
         }
             
- .avatar {
-        width: 280px;
-        height: 280px;
-        margin: 20px auto;
+     .avatar {
+          width: 280px;
+          height: 280px;
+          margin: 20px auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+     }
 
-       display: flex;
-       align-items: center;
-       justify-content: center;
-   }
-
-  .avatar svg {
-      display: block;
-      width: 280px;
-       height: 280px;
+     .avatar svg {
+          display: block;
+          width: 280px;
+          height: 280px;
     }   
 
-         .hidden{
-             display: none;
+     .hidden{
+         display: none;
           }
-         .screen{
-              text-align: center;
-              width: 100%;
-              height: 100dvh;
-              padding: 20px;
-              box-sizing: border-box;
-              overflow: hidden;
-           }
+     .screen{
+         text-align: center;
+         width: 100%;
+         height: 100dvh;
+         padding: 20px;
+         box-sizing: border-box;
+         overflow: hidden;
+      }
      /* Нижняя панель Backup & Restore */
         #bottomPanel { 
              position: fixed; 
